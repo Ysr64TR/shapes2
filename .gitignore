@@ -1,0 +1,4 @@
+veri_tabani.sqlite*
+veri_tabani_export.json
+*.tmp
+test-artifacts/

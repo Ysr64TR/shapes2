@@ -1,0 +1,60 @@
+:root { color-scheme: light; --bg: #f8f9f5; --ink: #203a34; --muted: #79857c; --accent: #087f72; --line: #dfe5db; font-family: "Segoe UI", Arial, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--bg); overflow: hidden; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background .15s, box-shadow .15s; }
+button:focus-visible, input:focus-visible { outline: 3px solid #39a995; outline-offset: 4px; }
+button:disabled { cursor: default; opacity: .42; }
+button:not(:disabled):hover { filter: brightness(.96); }
+.primary { background: var(--ink); color: #fff; padding: 16px 22px; min-height: 50px; }
+.primary span { margin-left: 20px; font-size: 18px; }
+.secondary { background: transparent; border: 1px solid #cbd4c8; color: var(--ink); padding: 15px 21px; min-height: 50px; }
+.quiet { background: transparent; color: #67776c; padding: 10px 0; }
+.quiet span { margin-left: 15px; }
+#surface { position: fixed; inset: 0; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+.topbar { position: fixed; z-index: 2; top: 30px; left: 40px; right: 40px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; letter-spacing: -.8px; }
+.brand-mark { display: inline-block; height: 31px; width: 31px; border: 2px solid var(--ink); border-radius: 50%; position: relative; }
+.brand-mark::after { content: ""; position: absolute; height: 8px; width: 8px; background: var(--accent); border: 3px solid var(--bg); box-sizing: content-box; border-radius: 50%; right: -4px; bottom: 0; }
+.edition { display: block; font-size: 9px; font-weight: 600; letter-spacing: 2.5px; margin-top: 5px; color: var(--muted); }
+.session-info { display: flex; gap: 25px; align-items: center; font-size: 13px; }
+.session-info button { pointer-events: auto; }
+#game-number { border-right: 1px solid var(--line); padding-right: 25px; color: var(--muted); }
+.instruction { position: fixed; top: 102px; left: 20px; right: 20px; text-align: center; pointer-events: none; }
+.eyebrow { font-size: 10px; letter-spacing: 2px; font-weight: 600; color: #7c8c7d; }
+.instruction p { font-size: 17px; margin: 11px 0; font-weight: 400; color: #556a5e; }
+.bottom-bar { position: fixed; z-index: 2; bottom: 28px; left: 40px; right: 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+.hint { font-size: 13px; line-height: 1.8; margin: 0; color: #52675b; }
+.hint span { font-size: 11px; color: var(--muted); }
+.actions, .result-actions { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.recording { justify-self: end; display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #239278; }
+.feedback { position: fixed; bottom: 95px; left: 20px; right: 20px; text-align: center; pointer-events: none; font-size: 13px; color: #8a5a36; }
+dialog { color: var(--ink); width: min(520px, calc(100vw - 36px)); max-height: calc(100dvh - 36px); border: 1px solid #e0e6db; border-radius: 22px; padding: 32px 38px 20px; box-shadow: 0 24px 100px #294b3310; background: var(--bg); overflow-y: auto; }
+dialog::backdrop { background: #f8f9f5ed; }
+.welcome-symbol { height: 66px; width: 66px; border: 1px solid #cbd6c8; border-radius: 50%; margin-bottom: 28px; position: relative; }
+.welcome-symbol span { position: absolute; inset: 6px 3px 3px 7px; border: 2px solid var(--accent); border-radius: 47% 52% 49% 53%; transform: rotate(-18deg); }
+h1 { margin: 12px 0 14px; font-size: 42px; font-weight: 500; letter-spacing: -2px; }
+.intro { color: #6e7e71; line-height: 1.8; font-size: 14px; margin: 0 0 24px; }
+.consent-note { border-top: 1px solid var(--line); padding-top: 20px; font-size: 12px; line-height: 1.65; color: #6a7a6e; }
+.consent-note strong { color: #3f5b4a; font-weight: 600; }
+.consent-note p { margin: 7px 0 10px; }
+.checkbox-label { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.6; margin: 22px 0; cursor: pointer; }
+.checkbox-label input { width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; margin: 1px 0 0; }
+.welcome-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.connection { font-size: 10px; color: var(--muted); margin: 19px 0 0; line-height: 1.6; }
+.result { position: fixed; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100vw - 32px)); text-align: center; padding: 32px; border: 1px solid #dce4d7; border-radius: 20px; background: #f8f9f5f5; box-shadow: 0 16px 80px #294b3312; }
+.result h2 { font-weight: 500; font-size: 26px; letter-spacing: -.7px; margin: 13px 0; }
+.result p { color: #748173; font-size: 13px; line-height: 1.8; margin-bottom: 22px; overflow-wrap: anywhere; }
+.result-actions { flex-wrap: wrap; }
+.size-notice { position: fixed; z-index: 10; inset: 0; background: var(--bg); padding: 48px 26px; text-align: center; display: grid; place-content: center; justify-items: center; }
+.size-notice h2 { font-size: 23px; font-weight: 500; }
+.size-notice p { font-size: 14px; color: var(--muted); line-height: 1.9; }
+@media (max-height: 650px) { .topbar { top: 18px; } .instruction { top: 66px; } .instruction p { display: none; } .bottom-bar { bottom: 16px; } .hint span { display: none; } .feedback { bottom: 74px; } }
+@media (max-width: 900px) { .topbar { left: 24px; right: 24px; } .bottom-bar { left: 24px; right: 24px; } .hint { font-size: 11px; } .hint span { display: none; } .session-info { gap: 16px; } #game-number { padding-right: 16px; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+.username-label { display:grid; gap:8px; margin:18px 0 12px; font-size:13px; font-weight:600; color:#263b37; }
+.username-label input { width:100%; box-sizing:border-box; border:1px solid #cbd4ce; border-radius:8px; padding:12px 13px; font:inherit; font-weight:400; color:#263b37; background:#fff; }
+.username-label input:focus { outline:2px solid #087f72; outline-offset:2px; }

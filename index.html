@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Sabit merkezli çemberleri kendi çizginle tamamla.">
+  <title>Şekil-Çiz — Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="supabase.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="recorder.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <canvas id="surface" aria-label="Çember çizim alanı. Sol fare tuşuna basılı tutarak soluk çemberi çiz."></canvas>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ŞEKİL-ÇİZ<span class="edition">DEMO · ÇEMBER ÇALIŞMASI</span></span></div>
+    <div class="session-info" id="session-info" hidden><span id="game-number">Oyun 1/80</span><button id="end-session" class="quiet">Oturumu bitir <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main>
+    <div class="instruction" id="instruction" hidden><span class="eyebrow">SENİN ÇİZGİN, SENİN RİTMİN.</span><p>Soluk çemberin üzerinden çiz.</p></div>
+    <div class="bottom-bar" id="game-controls" hidden>
+      <p class="hint">İstediğin yerden başla.<br><span>Basılı tut, çiz, hazır olduğunda tamamla.</span></p>
+      <div class="actions"><button id="clear" class="secondary">Temizle</button><button id="complete" class="primary">Tamamla <span aria-hidden="true">↗</span></button></div>
+      <p class="recording"><span id="status-dot" class="dot" aria-hidden="true"></span><span id="recording-label">Kayıt açık</span></p>
+    </div>
+    <section class="result" id="result" aria-labelledby="result-title" hidden>
+      <span class="eyebrow" id="result-kicker">BİR ÇEMBER DAHA.</span>
+      <h2 id="result-title">Çizimin kaydedildi.</h2>
+      <p id="result-message">Hazır olduğunda yeni bir çembere geçebilirsin.</p>
+      <div class="result-actions"><button id="next" class="primary" hidden>Sonraki şekil <span aria-hidden="true">→</span></button><button id="next-user" class="primary" hidden>Sonraki kullanıcıya geç <span aria-hidden="true">→</span></button><button id="retry" class="primary" hidden>Kaydı yeniden dene</button><button id="download" class="secondary" hidden>Bekleyen oyunları JSON indir</button></div>
+    </section>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="consent" aria-labelledby="welcome-title">
+    <div class="welcome-symbol" aria-hidden="true"><span></span></div>
+    <span class="eyebrow">BASİT BİR ŞEKİL. SANA AİT BİR İZ.</span>
+    <h1 id="welcome-title">Bir çember çiz.</h1>
+    <p class="intro">Ortadaki soluk çemberi, kendi hızında çiz.<br>Başlangıç noktası da yönü de sana kalmış.</p>
+    <div class="consent-note"><strong>Bu demo veri toplar. Toplam 80 tur oynanır.</strong><p>Oyun boyunca fare hareketlerin, basma ve bırakma zamanların, çizimlerin, silme işlemlerin ve çemberin ölçüleri toplanır. İlk 10 tur tamamlanana kadar veriler yalnız bellekte tutulur; 10. turda ilk 10 birlikte, ardından her tamamlanan tur Supabase veritabanına kaydedilir. Veriler oyunların profillendirmeye uygunluğunu değerlendirmek, model eğitimi ve veri analizi için kullanılacaktır.</p><p>Oturumu istediğin zaman bitirebilirsin. İlk 10 turu tamamlamazsan bu oturum kaydedilmez. Yarım kalan turlar kaydedilmez; daha önce kaydedilen tamamlanmış turlar korunur.</p></div>
+    <label class="username-label" for="username">Kullanıcı adı<input id="username" name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+" autocomplete="off" spellcheck="false" placeholder="Örn. katilimci_01" required></label>
+    <label class="checkbox-label" for="consent-checkbox"><input id="consent-checkbox" type="checkbox"><span>Bu bilgileri okudum, girdilerimin kaydedilmesini kabul ediyorum.</span></label>
+    <div class="welcome-actions"><button id="start" class="primary" disabled>Çizmeye başla <span aria-hidden="true">→</span></button><button id="decline" class="quiet">Şimdi değil</button></div>
+    <p class="connection" id="connection" role="status">Supabase bağlantısı hazırlanıyor…</p>
+  </dialog>
+  <aside class="size-notice" id="size-notice" aria-labelledby="size-title" hidden><span class="brand-mark" aria-hidden="true"></span><h2 id="size-title">Biraz daha alan gerekiyor.</h2><p>Bu sürüm fareyle oynanır.<br>Pencereyi en az 640 × 540 piksel olacak şekilde büyüt.</p></aside>
+  <noscript>Şekil-Çiz için JavaScript açık olmalıdır.</noscript>
+</body>
+</html>
